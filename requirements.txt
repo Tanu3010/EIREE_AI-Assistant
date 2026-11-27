@@ -1,0 +1,15 @@
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+datasets==3.6.0
+wordcloud==1.9.6
+joblib==1.6.0
+customtkinter==6.0.0
+openai-whisper==20250625
+sounddevice==0.5.6
+scipy==1.18.1
+edge-tts==7.3.1
+pygame==2.6.1
+pyautogui==0.9.54
