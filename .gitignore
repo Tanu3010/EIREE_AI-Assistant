@@ -39,3 +39,8 @@ ffmpeg/
 # Windows system files
 Thumbs.db
 Desktop.ini
+
+# Permanent EIREE voice assets
+!assets/welcome.mp3
+!assets/goodbye.mp3
+!assets/welcome_back.mp3

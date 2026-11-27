@@ -1,4 +1,5 @@
-﻿# EIREE — Intelligent AI Voice Assistant
+﻿
+# EIREE — Intelligent AI Voice Assistant
 
 <p align="center">
   <img src="assets/eiree_logo.png" width="180" alt="EIREE Logo">
@@ -12,38 +13,75 @@
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
 ![NLP](https://img.shields.io/badge/NLP-TF--IDF-purple)
 ![Speech Recognition](https://img.shields.io/badge/Speech-Whisper-green)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Streamlit](https://img.shields.io/badge/Web-Streamlit-red)
+![Desktop](https://img.shields.io/badge/Desktop-Windows-blue)
 ![Version](https://img.shields.io/badge/Version-1.0-success)
 
 ## Overview
 
-EIREE is an intelligent desktop voice assistant that combines Natural Language Processing, Machine Learning, speech recognition, voice synthesis and desktop automation.
+EIREE is an intelligent AI voice assistant that combines Natural Language Processing, Machine Learning, speech recognition, voice synthesis and automation.
 
-The assistant uses a trained intent classification model based on the Amazon MASSIVE dataset to understand natural language commands and execute supported actions through an interactive graphical interface.
+The assistant uses a trained intent classification model based on the Amazon MASSIVE dataset to understand natural language commands and execute supported actions.
+
+EIREE provides two interactive interfaces:
+
+- **Desktop Application:** A Windows-based graphical assistant built using CustomTkinter.
+- **Web Application:** A browser-based assistant built using Streamlit, with support for local execution and cloud deployment.
+
+Both applications share the same trained machine learning backend without requiring additional model training.
 
 ## Key Features
 
-- Machine learning-based intent classification across 60 intent classes.
-- Voice recognition using OpenAI Whisper.
+- Machine learning-based classification across 60 intent classes.
+- Hybrid rule-based and machine learning command processing.
+- Speech recognition using OpenAI Whisper.
 - Natural voice responses using Edge-TTS.
 - Text and voice command support.
-- Windows application launching.
-- Web search and website navigation.
+- Website navigation and web search.
 - Music, jokes, date and time information.
-- Basic timer and keyboard automation.
 - Interactive conversation and session management.
 - Light and dark appearance modes.
+- Spoken welcome and goodbye messages.
+- Optimized playback of pre-generated voice responses.
+- Configurable voice responses.
+
+### Desktop Application
+
+- Windows application launching.
+- Basic keyboard automation.
+- Timer functionality.
+- Interactive CustomTkinter interface.
 - One-click application launcher.
 
+### Web Application
+
+- Browser-based Streamlit interface.
+- Microphone recording through the browser.
+- Integrated speech recognition and synthesis.
+- Quick command shortcuts.
+- Automatic website navigation in local mode.
+- Clickable website links for cloud compatibility.
+- Hidden response audio player.
+- Continue, Stop and New Session controls.
+- Pre-generated welcome, goodbye and welcome-back audio.
+- Separate web deployment dependencies.
+
 ## Application Screenshots
+### Web Application — Dark Mode
 
-### Dark Mode
+![Web Dark Mode](assets/screenshots/web_dark_mode.png)
 
-![Dark Mode](assets/screenshots/dark_mode.png)
+### Web Application — Light Mode
 
-### Light Mode
+![Web Light Mode](assets/screenshots/web_light_mode.png)
 
-![Light Mode](assets/screenshots/light_mode.png)
+### Desktop — Dark Mode
+
+![Desktop Dark Mode](assets/screenshots/dark_mode.png)
+
+### Desktop — Light Mode
+
+![Desktop Light Mode](assets/screenshots/light_mode.png)
 
 ## System Architecture
 
@@ -59,10 +97,17 @@ flowchart TD
     F -->|No Match| G[TF-IDF Vectorization]
     G --> H[Linear SVM Intent Classification]
     H --> I
-    I --> J[Response Generation]
-    J --> K[Graphical Interface]
-    J --> L[Edge-TTS Voice Synthesis]
-    L --> M[Audio Playback]
+    I --> J{Application Mode}
+    J -->|Desktop| K[Desktop Actions]
+    J -->|Web| L[Web Actions]
+    K --> M[Response Generation]
+    L --> M
+    M --> N[Graphical Interface]
+    M --> O{Voice Response}
+    O -->|Fixed Message| P[Pre-generated Audio]
+    O -->|Dynamic Message| Q[Edge-TTS Synthesis]
+    P --> R[Audio Playback]
+    Q --> R
 ```
 
 ## Dataset
@@ -95,7 +140,9 @@ Dataset source: [Amazon MASSIVE](https://huggingface.co/datasets/AmazonScience/m
 6. Comparative performance evaluation.
 7. Model selection using validation macro F1.
 8. Independent test evaluation.
-9. Model serialization and application integration.
+9. Model serialization.
+10. Desktop application integration.
+11. Streamlit web application integration.
 
 ## Model Performance
 
@@ -127,6 +174,8 @@ Dataset source: [Amazon MASSIVE](https://huggingface.co/datasets/AmazonScience/m
 
 These results represent text-based intent classification performance, not end-to-end speech recognition accuracy.
 
+The serialized model and vectorizer are shared by both the desktop and web applications.
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -136,10 +185,11 @@ These results represent text-based intent classification performance, not end-to
 | Visualization | Matplotlib, Seaborn, WordCloud |
 | Machine Learning | Scikit-learn |
 | NLP | Bag of Words, TF-IDF, N-grams |
-| Speech Recognition | OpenAI Whisper |
+| Speech Recognition | OpenAI Whisper, PyTorch |
 | Voice Synthesis | Edge-TTS |
-| Audio Processing | SoundDevice, Pygame |
+| Audio Processing | SoundDevice, Pygame, SciPy |
 | Desktop Interface | CustomTkinter |
+| Web Interface | Streamlit |
 | Automation | PyAutoGUI, Subprocess, Webbrowser |
 | Model Serialization | Joblib |
 | Development | Jupyter Notebook, Git, GitHub |
@@ -148,23 +198,37 @@ These results represent text-based intent classification performance, not end-to
 
 ```text
 EIREE_AI-Assistant/
+├── .streamlit/
+│   └── config.toml
 ├── assets/
 │   ├── eiree.ico
 │   ├── eiree_logo.png
+│   ├── welcome.mp3
+│   ├── goodbye.mp3
+│   ├── welcome_back.mp3
 │   └── screenshots/
 │       ├── dark_mode.png
 │       └── light_mode.png
 ├── datasets/
+├── results/
+├── visualizations/
 ├── saved_models/
 │   ├── intent_model.pkl
 │   └── vectorizer.pkl
+├── web/
+│   ├── streamlit_app.py
+│   └── requirements.txt
 ├── Eiree_AI_Assistant.ipynb
 ├── app.py
+├── streamlit_app.py
 ├── eiree_backend.py
 ├── eiree_actions.py
 ├── eiree_voice.py
+├── eiree_web_actions.py
+├── eiree_web_voice.py
 ├── Launch_EIREE.bat
 ├── requirements.txt
+├── requirements_web.txt
 ├── DATASET_ATTRIBUTION.md
 ├── .gitignore
 └── README.md
@@ -186,60 +250,158 @@ conda create -n eiree_ai python=3.12 -y
 conda activate eiree_ai
 ```
 
-### 3. Install dependencies
+## Running the Desktop Application
+
+### Install desktop dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Launch EIREE
+### Launch EIREE
 
 ```bash
 python app.py
 ```
 
-Windows users with the configured Anaconda environment can also use `Launch_EIREE.bat`. The launcher path may need adjustment depending on the local Anaconda installation.
+Windows users with the configured Anaconda environment can also use `Launch_EIREE.bat`.
+
+The launcher path may require adjustment depending on the local Anaconda installation.
+
+## Running the Web Application
+
+### Install web dependencies
+
+```bash
+python -m pip install -r requirements_web.txt
+```
+
+### Start EIREE in local mode
+
+Using Windows PowerShell:
+
+```powershell
+$env:EIREE_LOCAL_MODE = "true"
+streamlit run streamlit_app.py
+```
+
+Open the local application:
+
+http://localhost:8501
+
+Local mode enables automatic website opening through the system browser.
+
+### Test cloud-compatible mode
+
+```powershell
+$env:EIREE_LOCAL_MODE = "false"
+streamlit run web/streamlit_app.py --server.port 8502
+```
+
+Open:
+
+http://localhost:8502
+
+Cloud mode avoids launching browsers or desktop applications on the server.
+
+Automatic browser-side navigation is subject to browser security policies. Clickable website links remain available.
+
+## Cloud Deployment
+
+The web application is structured for deployment on Streamlit Community Cloud.
+
+Deployment configuration:
+
+| Setting | Value |
+|---|---|
+| Repository | Tanu3010/EIREE_AI-Assistant |
+| Branch | main |
+| Entry point | web/streamlit_app.py |
+| Python version | 3.12 |
+| Web dependencies | web/requirements.txt |
+
+Cloud deployment and resource compatibility must be verified before publishing a live application URL.
 
 Whisper downloads its pretrained model on first use if it is not already cached.
 
+## Voice Response Optimization
+
+Frequently used voice responses are stored as pre-generated audio assets.
+
+| Audio Asset | Purpose |
+|---|---|
+| welcome.mp3 | Initial introduction |
+| goodbye.mp3 | Session termination |
+| welcome_back.mp3 | Session continuation |
+
+This eliminates repeated online speech-generation requests for fixed messages.
+
+Dynamic responses continue to use Edge-TTS.
+
+If a pre-generated audio file is unavailable, the application falls back to dynamic speech synthesis.
+
 ## Example Commands
 
-| Command | Action |
-|---|---|
-| Hello | Assistant greeting |
-| What time is it? | Current date and time |
-| Tell me a joke | Joke response |
-| Play some music | Open YouTube Music |
-| Open calculator | Launch Calculator |
-| Open notepad | Launch Notepad |
-| Open GitHub | Open GitHub |
-| Search for machine learning | Perform a web search |
-| Set a timer for 10 seconds | Start a timer |
-| Goodbye | End the conversation |
+| Command | Desktop | Web |
+|---|---|---|
+| Hello | Greeting | Greeting |
+| What time is it? | Date and time | Date and time |
+| Tell me a joke | Joke response | Joke response |
+| Play some music | Music navigation | YouTube Music |
+| Open calculator | Windows Calculator | Online calculator |
+| Open notepad | Launch Notepad | Desktop-only |
+| Open YouTube | Website navigation | Website navigation |
+| Open GitHub | Website navigation | Website navigation |
+| Open Instagram | Action-dependent | Website navigation |
+| Search for machine learning | Web search | Web search |
+| Set a timer for 10 seconds | Start timer | Not implemented |
+| Stop session | Session control | Session control |
+
+Website navigation in cloud mode may require clicking the generated link.
 
 ## Reproducing the Machine Learning Workflow
 
-Activate the project environment and open Jupyter Notebook.
+Activate the project environment and install the required machine learning and notebook dependencies.
 
 ```bash
+python -m pip install -r requirements.txt
+python -m pip install notebook
 jupyter notebook
 ```
 
-Open `Eiree_AI_Assistant.ipynb` to explore dataset preprocessing, visualizations, feature extraction, model training and evaluation.
+Open `Eiree_AI_Assistant.ipynb` to explore:
+
+- Dataset preprocessing.
+- Exploratory data analysis.
+- Data visualizations.
+- Feature extraction.
+- Model training.
+- Comparative model evaluation.
+- Final test performance.
+- Model serialization.
+- Desktop and web application integration.
 
 Interactive microphone and application demonstrations are optional.
+
+The applications can run using the saved model artifacts without executing the notebook or retraining the model.
 
 ## Limitations
 
 - Currently optimized for English commands.
-- Not all recognized intent classes have implemented actions.
+- Not all 60 recognized intent classes have implemented actions.
 - Speech recognition depends on microphone quality and background noise.
-- Voice synthesis requires internet connectivity.
+- Dynamic voice synthesis requires internet connectivity.
 - Desktop automation is Windows-specific.
 - Keyboard automation operates on the focused application.
-- Timers require the assistant process to remain active.
+- Timers require the desktop assistant process to remain active.
 - Linear SVM does not provide calibrated probability scores.
 - Real-world speech recognition accuracy has not been quantitatively evaluated.
+- Cloud-based website navigation is subject to browser security restrictions.
+- Automatic audio playback may be restricted by browser policies.
+- Whisper model initialization may introduce first-use latency.
+- Cloud execution depends on available memory and computational resources.
+- Local desktop applications cannot be directly controlled from the hosted web application.
+- Spoken goodbye messages are triggered through session controls rather than browser-tab closure.
 
 ## Future Enhancements
 
@@ -251,7 +413,9 @@ Interactive microphone and application demonstrations are optional.
 - Offline voice synthesis.
 - Smart home and IoT integration.
 - Retrieval-Augmented Generation.
-- Cross-platform support.
+- Cross-platform desktop support.
+- Lightweight speech recognition for cloud environments.
+- Improved browser-side interaction and accessibility.
 
 ## Dataset Attribution
 
@@ -271,4 +435,5 @@ GitHub: [Tanu3010](https://github.com/Tanu3010)
 
 ---
 
-**EIREE v1.0 — Your Intelligent Digital Companion**
+**EIREE — Your Intelligent Digital Companion**
+
