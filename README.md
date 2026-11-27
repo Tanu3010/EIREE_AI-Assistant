@@ -17,6 +17,8 @@
 ![Desktop](https://img.shields.io/badge/Desktop-Windows-blue)
 ![Version](https://img.shields.io/badge/Version-1.0-success)
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_EIREE-7C3AED?style=for-the-badge&logo=streamlit&logoColor=white)](https://eiree-ai.streamlit.app/)
+
 ## Overview
 
 EIREE is an intelligent AI voice assistant that combines Natural Language Processing, Machine Learning, speech recognition, voice synthesis and automation.
@@ -29,6 +31,25 @@ EIREE provides two interactive interfaces:
 - **Web Application:** A browser-based assistant built using Streamlit, with support for local execution and cloud deployment.
 
 Both applications share the same trained machine learning backend without requiring additional model training.
+
+## 🌐 Live Application
+
+Experience EIREE directly in your browser without
+installing Python or downloading the source code.
+
+**Live Demo:** https://eiree-ai.streamlit.app/
+
+Features:
+- Text and voice-based interaction
+- Machine learning-powered intent recognition
+- Intelligent voice responses
+- Light and dark themes
+- Interactive quick commands
+
+Hosted on Streamlit Community Cloud.
+
+Note: Microphone permission is required for voice
+interaction. Initial loading may take some time.
 
 ## Key Features
 
