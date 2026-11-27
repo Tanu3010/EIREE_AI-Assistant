@@ -19,6 +19,33 @@ class EireeBackend:
     def predict_intent(self, command):
 
         command = command.strip()
+        text = command.lower()
+
+        if text.startswith("open "):
+            return {
+                "intent": "application_launch",
+                "confidence": None
+            }
+
+        if text.startswith("search for "):
+            return {
+                "intent": "web_search",
+                "confidence": None
+            }
+
+        if text.startswith("set a timer for "):
+            return {
+                "intent": "timer_set",
+                "confidence": None
+            }
+        if command.lower() in {
+            "hi", "hii", "hiii", "hey",
+            "heyy", "heyyy", "hello", "helloo"
+        }:
+            return {
+                "intent": "general_greet",
+                "confidence": None
+            }
 
         if not command:
             return {
@@ -58,6 +85,7 @@ if __name__ == "__main__":
     while True:
 
         command = input("You: ")
+
 
         if command.strip().lower() == "exit":
             break

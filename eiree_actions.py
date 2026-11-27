@@ -1,3 +1,7 @@
+import pyautogui
+import time
+import subprocess
+import re
 import datetime
 import random
 import webbrowser
@@ -11,6 +15,93 @@ class EireeActions:
 
         command = command.strip()
         now = datetime.datetime.now()
+        text = command.lower()
+        text = text.replace("node bar", "notepad")
+        text = text.replace("note pad", "notepad")
+
+        match = re.fullmatch(
+            r"open notepad(?: for me)? and (?:write|type) (.+)",
+            text
+        )
+
+        if match:
+            content = command[match.start(1):match.end(1)] \
+                if len(text) == len(command) else match.group(1)
+
+            subprocess.Popen(["notepad.exe"])
+            time.sleep(2)
+
+            return (
+                f"Notepad opened. Please click inside Notepad "
+                f"before requesting typing."
+            )
+        if text.startswith("type text "):
+            content = command[10:]
+
+            time.sleep(5)
+            pyautogui.write(content, interval=0.08)
+
+            return "Typing completed."
+
+        # Launch Windows applications
+        applications = {
+            "open notepad": "notepad.exe",
+            "open calculator": "calc.exe",
+            "open paint": "mspaint.exe",
+            "open file explorer": "explorer.exe"
+        }
+
+        if text in applications:
+            subprocess.Popen([applications[text]])
+            return f"Opening {text.replace('open ', '')}."
+
+        # Open websites
+        websites = {
+            "open google": "https://www.google.com",
+            "open youtube": "https://www.youtube.com",
+            "open github": "https://github.com",
+            "open gmail": "https://mail.google.com"
+        }
+
+        if text in websites:
+            webbrowser.open(websites[text])
+            return f"Opening {text.replace('open ', '')}."
+
+        # Web search
+        if text.startswith("search for "):
+            query = command[11:].strip()
+
+            if query:
+                webbrowser.open(
+                    "https://www.google.com/search?q="
+                    + quote_plus(query)
+                )
+                return f"Searching for {query}."
+
+        # Timer
+        match = re.fullmatch(
+            r"set (?:a )?timer for (\d+) (seconds?|minutes?)",
+            text
+        )
+
+        if match:
+            amount = int(match.group(1))
+            unit = match.group(2)
+
+            seconds = amount * 60 if "minute" in unit else amount
+
+            if not 1 <= seconds <= 86400:
+                return "Please choose a duration between one second and 24 hours."
+
+            def timer_alert():
+                import winsound
+                winsound.MessageBeep()
+
+            timer = threading.Timer(seconds, timer_alert)
+            timer.daemon = True
+            timer.start()
+
+            return f"Timer set for {amount} {unit}."
 
         if intent == "unknown":
             return "Sorry, I couldn't understand your command."
