@@ -7,8 +7,7 @@ import whisper
 import sounddevice as sd
 import edge_tts
 import pygame
-
-from scipy.io.wavfile import write
+import numpy as np
 
 
 class EireeVoice:
@@ -21,7 +20,6 @@ class EireeVoice:
     def listen(self, duration=5):
 
         if self.model is None:
-            print("Loading Whisper model...")
             self.model = whisper.load_model("base")
 
         print("Listening...")
@@ -30,24 +28,23 @@ class EireeVoice:
             int(duration * self.sample_rate),
             samplerate=self.sample_rate,
             channels=1,
-            dtype="int16"
+            dtype="float32"
         )
 
         sd.wait()
 
-        with tempfile.TemporaryDirectory() as folder:
+        audio = recording.flatten()
 
-            audio_path = Path(folder) / "command.wav"
+        if np.max(np.abs(audio)) < 0.001:
+            return ""
 
-            write(audio_path, self.sample_rate, recording)
+        print("Recognizing speech...")
 
-            print("Recognizing speech...")
-
-            result = self.model.transcribe(
-                str(audio_path),
-                language="en",
-                fp16=False
-            )
+        result = self.model.transcribe(
+            audio,
+            language="en",
+            fp16=False
+        )
 
         return result["text"].strip()
 
@@ -60,6 +57,9 @@ class EireeVoice:
         await communicate.save(str(path))
 
     def speak(self, text):
+
+        if not text.strip():
+            return
 
         with tempfile.TemporaryDirectory() as folder:
 
@@ -82,19 +82,3 @@ class EireeVoice:
                 pygame.mixer.music.stop()
                 pygame.mixer.music.unload()
                 pygame.mixer.quit()
-
-
-if __name__ == "__main__":
-
-    voice = EireeVoice()
-
-    voice.speak(
-        "Hello! I am EIREE, your intelligent AI assistant."
-    )
-
-    command = voice.listen()
-
-    print("You:", command)
-
-    if command:
-        voice.speak("You said " + command)
